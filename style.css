@@ -1,0 +1,8 @@
+body {
+    background-color: #030244;
+}
+#file {
+    padding: 5px;
+    background-color: #ffffff;
+    border: 10px outset #000000;
+}

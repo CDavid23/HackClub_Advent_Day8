@@ -1,9 +1,61 @@
-const file = document.getElementById("file"); // file uploader
-const audio = document.getElementById("audio"); // you play audio through this
-const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
-const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
-file.onchange = () => { // makes the function run whenever you upload a file
-    if (!file.files.length) return; // only run if a file was selected
+const file = document.getElementById("file");
+        const audio = document.getElementById("audio");
+        const canvas = document.getElementById("canvas"); 
+        const ctx = canvas.getContext("2d"); 
+        file.onchange = () => { 
+            if (!file.files.length) return; 
+            audio.src = URL.createObjectURL(file.files[0]);
+        };
 
-    audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
-};
+        let audioCtx; 
+        let analyzer; 
+        let data; 
+
+        audio.onplay = () => { 
+            if (!audioCtx) { 
+                audioCtx = new AudioContext(); 
+        
+                const source = audioCtx.createMediaElementSource(audio); 
+                analyzer = audioCtx.createAnalyser();
+        
+                source.connect(analyzer); 
+                analyzer.connect(audioCtx.destination); 
+        
+                analyzer.fftSize = 128; 
+        
+                data = new Uint8Array(analyzer.frequencyBinCount); 
+                
+                draw();
+                
+            }
+        
+            audioCtx.resume();
+        };
+        function draw() { 
+            analyzer.getByteFrequencyData(data);
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height); 
+        
+            const barWidth = canvas.width / data.length; 
+
+            
+
+            for (let i = 0; i < data.length; i++) { 
+
+
+                //ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`; //rainbow bars
+                ctx.fillStyle = "purple";
+
+
+                const height = (data[i] / 255) * canvas.height;
+                //const height = data[i];
+        
+                ctx.fillRect(
+                    i * barWidth,
+                    canvas.height - height,
+                    barWidth - 1,
+                    height
+                ); 
+            }
+            requestAnimationFrame(draw);
+        }
