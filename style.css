@@ -3,6 +3,20 @@ body {
 }
 #file {
     padding: 5px;
-    background-color: #ffffff;
-    border: 10px outset #000000;
+    background-color: #484747;
+    border: 10px solid #000000;
+    border-radius: 10px;
+    max-width: 250px;
+    margin: 0 40px;
+}
+#file::file-selector-button {
+    background-color: #747171;
+}
+#controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#canvas {
+    margin: 30px 25vh;
 }
