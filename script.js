@@ -53,7 +53,7 @@ const file = document.getElementById("file");
                 ctx.fillRect(
                     i * barWidth,
                     canvas.height - height,
-                    barWidth - 1,
+                    barWidth - 3,
                     height
                 ); 
             }
