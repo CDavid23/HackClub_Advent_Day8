@@ -44,7 +44,7 @@ const file = document.getElementById("file");
 
 
                 //ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`; //rainbow bars
-                ctx.fillStyle = "purple";
+                ctx.fillStyle = "black";
 
 
                 const height = (data[i] / 255) * canvas.height;
